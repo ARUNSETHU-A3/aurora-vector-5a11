@@ -1,0 +1,306 @@
+{
+  "project_metadata": {
+    "project_name": "forensic-voice-analyzer",
+    "project_category": "SaaS",
+    "description": "A single-page web application for forensic voice analysis that separates distinct voices from uploaded audio files and provides pitch analysis charts.",
+    "core_purpose": "Enable forensic audio analysis by separating multiple voices and analyzing pitch characteristics from uploaded audio files.",
+    "target_audience": "Forensic Experts",
+    "key_features": [
+      "Audio Upload",
+      "Voice Separation",
+      "Pitch Analysis",
+      "Download Separated Voices",
+      "Modern Animated UI",
+      "Real-time AI Voice Separation",
+      "TensorFlow.js Integration",
+      "Web Audio API Processing",
+      "Waveform Visualization",
+      "ML Model Inference Progress",
+      "Batch Processing",
+      "Real Spleeter.js Voice Separation",
+      "Open-Unmix Model Integration",
+      "STFT Spectral Analysis",
+      "ICA Blind Source Separation",
+      "Audio Fingerprinting",
+      "YIN/pYIN/CREPE Pitch Detection",
+      "Mel-Spectrogram Analysis",
+      "Voice Activity Detection (VAD)",
+      "Spectral Clustering Speaker Diarization",
+      "Confidence Scoring",
+      "Frequency Range Display"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "analyzer",
+        "route": "/",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Main interface for uploading audio files, analyzing voices, and displaying results",
+        "sections": [
+          "Hero Card",
+          "Upload Section",
+          "Analysis Results",
+          "Voice Downloads",
+          "Pitch Charts",
+          "Waveform Visualization",
+          "Model Loading Status",
+          "Batch Processing Queue",
+          "Batch Progress Overview",
+          "Confidence Scores",
+          "Frequency Ranges"
+        ],
+        "content_notes": "Single-page application with animated card layout containing file upload, analyze button, progress bar, voice separation results with download links, and pitch analysis charts for each detected voice. Footer displays Developer: Arun and Owner: Ragava.",
+        "data_needs": [],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": []
+    },
+    "theme": {
+      "design_dna": "LINEAR_MODERN",
+      "color_scheme": "dark",
+      "primary_color": "#5E6AD2",
+      "secondary_color": "#1A1B23",
+      "accent_color": "#8B5CF6",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "soft",
+      "animation_style": "energetic",
+      "interaction_style": "playful"
+    },
+    "components": [
+      {
+        "component_name": "audioUploader",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Handles audio file upload with format validation",
+        "props": [
+          "onFileSelect",
+          "acceptedFormats",
+          "maxFileSize",
+          "multipleFiles",
+          "maxFiles"
+        ]
+      },
+      {
+        "component_name": "analyzeButton",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Triggers voice separation and pitch analysis",
+        "props": [
+          "onClick",
+          "isLoading",
+          "disabled",
+          "modelStatus"
+        ]
+      },
+      {
+        "component_name": "progressBar",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Shows processing progress during analysis",
+        "props": [
+          "progress",
+          "status",
+          "stage",
+          "percentage",
+          "currentFile",
+          "totalFiles",
+          "fileProgress"
+        ]
+      },
+      {
+        "component_name": "voiceResults",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Displays separated voices with download links",
+        "props": [
+          "voices",
+          "downloadUrls",
+          "audioBlobs",
+          "confidenceScores",
+          "frequencyRanges"
+        ]
+      },
+      {
+        "component_name": "pitchChart",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Visualizes pitch analysis for each voice",
+        "props": [
+          "voiceId",
+          "pitchData",
+          "averagePitch",
+          "pitchAlgorithm"
+        ]
+      },
+      {
+        "component_name": "waveformVisualizer",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Displays real-time waveform during processing",
+        "props": [
+          "audioBuffer",
+          "isPlaying",
+          "currentTime"
+        ]
+      },
+      {
+        "component_name": "modelLoader",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Handles TensorFlow.js model loading and caching",
+        "props": [
+          "modelName",
+          "loadingProgress",
+          "isCached"
+        ]
+      },
+      {
+        "component_name": "batchQueue",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Manages multiple file processing queue",
+        "props": [
+          "files",
+          "processingOrder",
+          "onRemoveFile",
+          "batchProgress"
+        ]
+      },
+      {
+        "component_name": "confidenceDisplay",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Shows separation accuracy confidence scores",
+        "props": [
+          "voiceId",
+          "confidenceScore",
+          "validationStatus"
+        ]
+      },
+      {
+        "component_name": "frequencyAnalyzer",
+        "type": "shared",
+        "used_on": [
+          "analyzer"
+        ],
+        "purpose": "Displays actual frequency ranges for detected voices",
+        "props": [
+          "voiceId",
+          "minFrequency",
+          "maxFrequency",
+          "dominantFrequency"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "spacious",
+      "footer_links": [
+        "Developer: Arun",
+        "Owner: Ragava"
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": false,
+    "apis": [],
+    "database": {
+      "models": []
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": []
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": true,
+      "types": [
+        "audio_blob",
+        "processed_audio",
+        "separated_voices",
+        "batch_results"
+      ],
+      "max_size": "100MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "spleeter-js",
+        "meyda",
+        "pitch-js",
+        "web-audio-api",
+        "@tensorflow/tfjs",
+        "@tensorflow-models/speech-commands",
+        "spleeter-web",
+        "wavesurfer.js",
+        "audiobuffer-to-wav",
+        "fft-js",
+        "demucs",
+        "open-unmix",
+        "pyin",
+        "yin",
+        "crepe",
+        "stft",
+        "ica",
+        "mel-spectrogram",
+        "vad",
+        "spectral-clustering",
+        "audio-fingerprinting"
+      ]
+    },
+    "backend": {
+      "framework": "None",
+      "database": "None",
+      "orm": "none",
+      "auth": "None",
+      "dependencies": []
+    }
+  }
+}
